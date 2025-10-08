@@ -4,3 +4,4 @@
 * * [CheckController.cs (checks connection state)](https://github.com/Pierouge/openchatroom-server/wiki/API-Endpoints#checkcontrollercs-checks-connection-state)
 * * [CrossForgeryController.cs (Gives the user a CSRF token)](https://github.com/Pierouge/openchatroom-server/wiki/API-Endpoints#crossforgerycontrollercs-gives-the-user-a-csrf-token)
 * * [UserController.cs (Controls the different user states)](https://github.com/Pierouge/openchatroom-server/wiki/API-Endpoints#usercontrollercs-controls-the-different-user-states)
+* [Models](https://github.com/Pierouge/openchatroom-server/wiki/Models)
