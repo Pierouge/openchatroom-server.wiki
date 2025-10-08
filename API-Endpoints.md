@@ -29,4 +29,8 @@ It replies with `OK` and the data if the user was found, and with `NOT_FOUND` if
 ## POST `user/srp-m2` (takes one parameter (in the body): a JsonObject as such: `{{"proof", string clientSessionProof}, {"saveLogin", string saveLogin}}`)
 **RETURNS:** `OK (200) with the serverSessionProof as a plain text body, BAD_REQUEST (400), UNAUTHORIZED (401)`
 This endpoint manages the fourth phase of the SRP handshake (second server-side phase). It generates the Proof of the server-side session with the client-side session proof and the already saved data. The string saveLogin, a serialized bool, informs the server if the user wants to save his session or not. If so, the server will generate the refresh token and add its cookie to the client.                                      
-The endpoint replies with `OK` if the server-side authentication was a success, with `BAD_REQUEST` if the data was not formatted correctly and with `UNAUTHORIZED` if the server-side authentication was a failure.
+The endpoint replies with `OK` if the server-side authentication was a success, with `BAD_REQUEST` if the data was not formatted correctly, and with `UNAUTHORIZED` if the server-side authentication was a failure.
+## GET `user/terminateSession` (takes no parameter)
+**RETURNS:** `OK (200)`
+This endpoint deletes the complete session from the server, including the refresh token.                
+It automatically returns `OK` when the operation is complete
