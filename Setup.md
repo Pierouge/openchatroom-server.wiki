@@ -1,0 +1,1 @@
+For now, no setup tutorial is written, but you should later see how to install your own server via Docker Compose on this page.
