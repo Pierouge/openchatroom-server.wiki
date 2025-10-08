@@ -11,4 +11,4 @@ The id field is an automatically generated GUID.
 This is for the refresh token table, it manages the current operating refresh tokens
 
 **PROPERTIES:** `Primary Key VARCHAR(178) token, Primary Key VARCHAR(32) user, DATETIME expiryTime`. The token field is a randomly generated string of 178 characters and the expiryTime is DateTime + amount of days set in the parameters (default = 15)                
-The user field is a primary key referring to the []() entity.
+The user field is a primary key referring to the [User](https://github.com/Pierouge/openchatroom-server/wiki/Models#usercs) entity.
