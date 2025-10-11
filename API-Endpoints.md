@@ -1,14 +1,15 @@
 This page shows the different API endpoints existing, sorted by their controllers.                         
 Your end URL should look like this: `<server_domain_name or server_IP>/<endpoint>`
+**NOTE:** If a BAD_REQUEST return is not explained, it means that it is only sent if the request was not formatted correctly OR if the request is missing a correct CSRF token to be executed.
 
 # [CheckController.cs](https://github.com/Pierouge/openchatroom-server/blob/main/OpenChatRoom/Controllers/CheckController.cs) (checks connection state)
 ## GET `check` (takes no parameter)
 **RETURNS:** `OK (200)`                  
 This endpoint is used to "ping" the server. It automatically replies with OK
 ## GET `check/{username}` (takes one parameter (in the URL): `string username`)
-**RETURNS:** `OK (200), UNAUTHORIZED (401)`                              
+**RETURNS:** `OK (200), BAD_REQUEST (400), UNAUTHORIZED (401), NOT_FOUND (404)`                              
 This endpoint is used to check if the user is connected. This means, either the user has an opened session, or has a valid refresh token. In the last case, the session and the refresh token will be refreshed.                                            
-The endpoint replies with `OK` if the user is indeed in a correct session (refreshed or not), or with `UNAUTHORIZED` if not.
+The endpoint replies with `OK` if the user is indeed in a correct session (refreshed or not), or with `UNAUTHORIZED` if not. It replies with `NOT_FOUND` if the user was not found.
 
 # [CrossForgeryController.cs](https://github.com/Pierouge/openchatroom-server/blob/main/OpenChatRoom/Controllers/CrossForgeryController.cs) (Gives the user a CSRF token)
 ## GET `csrf/token` (takes no parameter)                 
