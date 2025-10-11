@@ -1,6 +1,6 @@
 This page shows the different API endpoints existing, sorted by their controllers.                         
-Your end URL should look like this: `<server_domain_name or server_IP>/<endpoint>`
-**NOTE:** If a BAD_REQUEST return is not explained, it means that it is only sent if the request was not formatted correctly OR if the request is missing a correct CSRF token to be executed.
+Your end URL should look like this: `<server_domain_name or server_IP>/<endpoint>`                                    
+**NOTE:** If a BAD_REQUEST return is not explained, it means that it is only sent if the request was not formatted correctly OR if the request is missing a correct CSRF token to be executed. The `UNAUTHORIZED` responses are mainly used when the user is not logged in, and with `FORBIDDEN` if the user is logged in, but does not have access to the endpoint with the given parameters.
 
 # [CheckController.cs](https://github.com/Pierouge/openchatroom-server/blob/main/OpenChatRoom/Controllers/CheckController.cs) (checks connection state)
 ## GET `check` (takes no parameter)
@@ -22,7 +22,7 @@ It replies with `OK` and the token as a plain text body.
 ## POST `user/create` (takes one parameter (in the body): JsonArray as such: `[string userString, string saveLogin]`)
 **RETURNS:** `CREATED (201), BAD_REQUEST (400), CONFLICT (409)`                             
 This endpoint receives a jsonArray possessing all the data of the user (as a JSON serialized [User](https://github.com/Pierouge/openchatroom-server/wiki/Models#usercs)) and a bool (transferred as a string) determining if the user wants to save his session. In this case, the server generates a refresh token for the user and gives a new cookie containing the token to the user.                                              
-The endpoint replies with `CREATED` if the user was successfully created, with `BAD_REQUEST` if the data was not formatted correctly, and with `CONFLICT` if the user already exists.
+The endpoint replies with `CREATED` if the user was successfully created, and with `CONFLICT` if the user already exists.
 ## GET `user/getSRPInfo/{username}/{clientEphemeralPublic}` (takes two parameters (in the URL): `string username, string clientEphemeralPublic`)
 **RETURNS:** `OK (200) with Json serialized Directory as such: {{"salt", string salt}, {"server_public_ephemeral", string serverPublicEphemeral}}, NOT_FOUND (404)`                                                     
 This endpoint manages the second phase of the SRP handshake (first server-side phase). It generates the server ephemeral from data inside the database, and answers with the public ephemeral and the stored salt.                                          
